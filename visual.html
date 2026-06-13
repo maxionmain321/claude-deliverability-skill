@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>check-deliverability - Claude Code skill</title>
+<style>
+  :root{
+    --bg:#f5f3ef; --panel:#fffdf9; --ink:#1c1a17; --muted:#6b6459;
+    --line:#e7e1d6; --accent:#e8702a; --accent-soft:#fbe7d8; --code:#1e1b18; --code-ink:#f3ede2;
+    --green:#3f7d4e; --yellow:#b07d18; --red:#b23b2e;
+    --radius:16px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15130f; --panel:#1d1a15; --ink:#f2ece1; --muted:#a59c8c; --line:#322c23; --accent:#f2843c; --accent-soft:#3a281b; --code:#0f0d0a; --code-ink:#f3ede2;
+      --green:#7bbf8a; --yellow:#e0b24c; --red:#e57a6c;}
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Inter,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 24px 96px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.01em;margin:0 0 12px}
+  h2{font-family:Georgia,serif;font-weight:600;font-size:28px;margin:54px 0 16px;letter-spacing:-.01em}
+  h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:700}
+  p{color:var(--ink);max-width:72ch} .muted{color:var(--muted)}
+  .chip{display:inline-block;font:12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    border:1px solid var(--line);padding:7px 12px;border-radius:999px;margin-bottom:22px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card .k{font:12px/1 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .card .t{font-weight:600;font-size:17px;margin-bottom:6px}
+  .card .d{color:var(--muted);font-size:14px}
+  .card .tell{font:12px/1.5 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:10px}
+  .stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+  .stat{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .stat .n{font-family:Georgia,serif;font-size:40px;font-weight:600;color:var(--accent);line-height:1}
+  .stat .l{color:var(--muted);font-size:13px;margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+  pre{background:var(--code);color:var(--code-ink);border-radius:12px;padding:18px 20px;overflow:auto;
+    font:13px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:12px/1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  td code{font:12px/1.4 ui-monospace,monospace;background:var(--bg);padding:2px 6px;border-radius:5px;border:1px solid var(--line)}
+  .g{color:var(--green);font-weight:600} .y{color:var(--yellow);font-weight:600} .r{color:var(--red);font-weight:600}
+  .mermaid{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .foot{margin-top:64px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  a{color:var(--accent)}
+  .lead{font-size:18px;max-width:72ch}
+  ol.steps{max-width:72ch;padding-left:22px} ol.steps li{margin:7px 0}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="chip">CLAUDE CODE SKILL · DELIVERABILITY</div>
+    <h1>check-deliverability</h1>
+    <p class="lead muted">A runnable Claude Code skill that diagnoses <em>and</em> fixes cold-email deliverability incidents. Phase 1 audits your inbox health; anything yellow/red drops straight into the matching fix runbook in Phase 2. Say <code>"check deliverability"</code> and it runs.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n">2</div><div class="l">Phases - diagnose → fix</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">Phase-1 gate audits</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">Fix runbooks (A–G)</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">SOPs + 72-hr checklist</div></div>
+    </div>
+
+    <h2>The flow</h2>
+    <div class="mermaid">
+flowchart TB
+  subgraph P1["PHASE 1 · Diagnose"]
+    direction TB
+    SRC[Pull from your sending platform:<br/>MCP server or REST API]
+    SRC --> AUD["Run gate audits:<br/>warmup · bounce · reply-rate<br/>1%-rule · placement · blacklist<br/>warmup-blocked · domain rollup"]
+    AUD --> Q{Any signal<br/>&ge; yellow?}
+  end
+  Q -->|all green| OK["Report clean<br/>summary table"]
+  Q -->|tripped| SEL["Symptom selector<br/>symptom · severity ·<br/>affected domains · runbook"]
+  subgraph P2["PHASE 2 · Fix runbooks"]
+    direction TB
+    SEL --> A["A reply-rate drop"]
+    SEL --> B["B bounce spike"]
+    SEL --> C["C blacklist / zombie"]
+    SEL --> D["D warmup blocked"]
+    SEL --> E["E Gmail Promotions"]
+    SEL --> F["F MS shadow-ban"]
+    SEL --> G["G 550 5.7.708 IP pool"]
+    A & B & C & D & E & F & G --> MULTI{Multiple<br/>at once?}
+    MULTI -->|yes| H72["72-hour total-failure<br/>checklist"]
+  end
+  H72 --> REC["Post-incident:<br/>wait 7d · re-run Phase 1 ·<br/>document cause + fix"]
+  OK --> REC
+    </div>
+
+    <h2>Phase 1 - gate audits</h2>
+    <p class="muted">Beyond a basic health check, the skill runs these gates. Findings format: <code>{symptom, severity, affected_domains, recommended_runbook}</code> - severity &ge; yellow auto-routes into Phase 2.</p>
+    <div class="grid">
+      <div class="card"><div class="k">domain rollup</div><div class="t">Domain-level reputation</div><div class="d">Group inboxes by domain. ANY inbox spam-folding or warmup-blocked → flag the whole domain as a zombie candidate. Flag-and-confirm, never auto-kill.</div></div>
+      <div class="card"><div class="k">the 1% rule</div><div class="t">Dead-from-day-one catch</div><div class="d">&ge;200 sent and &lt;1% reply rate → auto-flag the inbox/domain for triage. Catches what the week-over-week drop trigger misses.</div></div>
+      <div class="card"><div class="k">DNS auth</div><div class="t">SPF / DKIM / DMARC</div><div class="d">Check every active sending domain on demand. Any fail surfaces in the alert.</div></div>
+      <div class="card"><div class="k">bounce tiers</div><div class="t">Tiered bounce thresholds</div><div class="d">Replaces the flat 2/3% line - 5 bands from green to stop-immediately (table below).</div></div>
+      <div class="card"><div class="k">warmup block</div><div class="t">Warmup-blocked flag</div><div class="d">Surface the platform's warmup-blocked state. Distinct failure mode from spam-fold - network rejection = a domain zombie signal.</div></div>
+      <div class="card"><div class="k">placement</div><div class="t">Spam placement bands</div><div class="d">&ge;90% inbox great · 80–90% ok · 70–80% yellow · &lt;70% red. From placement-test data when available.</div></div>
+      <div class="card"><div class="k">microsoft</div><div class="t">Shadow-ban + complaints</div><div class="d">0 bounce + 0 reply on &ge;200 MS sends → Runbook F. Spam complaints &gt;0.1% target / &gt;0.3% hard cap → pause. Variant &gt;75K sends/30d → retire.</div></div>
+      <div class="card"><div class="k">last resort</div><div class="t">48h open-tracking test</div><div class="d">On an inconclusive burn check, toggle open-tracking 48h. ~60% opens = healthy (Apple Mail baseline); ~10% = burned. Toggle off after - never leave it on.</div></div>
+    </div>
+
+    <h2>Thresholds</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>Target</th><th>Warning</th><th>Critical</th></tr></thead>
+      <tbody>
+        <tr><td>Warmup score</td><td class="g">&gt; 95</td><td class="y">&lt; 90</td><td class="r">&lt; 80</td></tr>
+        <tr><td>Bounce rate (inbox)</td><td class="g">&lt; 1%</td><td class="y">&gt; 3%</td><td class="r">&gt; 5%</td></tr>
+        <tr><td>Bounce rate (domain)</td><td class="g">&lt; 1%</td><td class="y">&gt; 2%</td><td class="r">&gt; 3%</td></tr>
+        <tr><td>Reply rate (campaign)</td><td class="g">&gt; 1.5%</td><td class="y">&lt; 0.5%</td><td class="r">&lt; 0.2%</td></tr>
+        <tr><td>Disconnected inboxes</td><td class="g">0</td><td class="y">&gt; 0</td><td class="r">&gt; 3 / domain</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Tiered bounce bands: <span class="g">1–2% normal</span> · <span class="y">2–3% verify list</span> · <span class="r">3–5% pause</span> · <span class="r">&gt;5% stop immediately</span>. Calibrate to your own book - some verticals run looser.</p>
+
+    <h2>Connect your platform (Phase-1 data sources)</h2>
+    <div class="grid">
+      <div class="card"><div class="k">via MCP</div><div class="t">Recommended</div><div class="d">An MCP server for your platform (Instantly, Smartlead, PlusVibe, …). The skill calls generic actions: list accounts · warmup analytics · campaign analytics.</div></div>
+      <div class="card"><div class="k">via REST</div><div class="t">API key</div><div class="d">Store a key in an env var / secrets manager. Example endpoints + curl in <code>references/diagnostics.md</code>.</div></div>
+      <div class="card"><div class="k">no connection</div><div class="t">Runbook mode</div><div class="d">Paste your numbers in; the skill still routes you to the fix. You just lose the automatic Phase-1 pull.</div></div>
+      <div class="card"><div class="k">optional</div><div class="t">Automate it</div><div class="d">A scheduled job that snapshots metrics a few times a day, stores JSONL for trend analysis, and pings you when a threshold trips.</div></div>
+    </div>
+
+    <h2>Symptom selector - routes to a runbook</h2>
+    <table>
+      <thead><tr><th>Symptom</th><th>Fast tell</th><th>Runbook</th></tr></thead>
+      <tbody>
+        <tr><td>Reply rate dropped sharply</td><td>&gt;25% WoW drop OR &lt;1% on &ge;200 sends</td><td><code>A</code></td></tr>
+        <tr><td>Bounce rate spiked</td><td>&gt;3% bounces this week</td><td><code>B</code></td></tr>
+        <tr><td>Domain blacklisted</td><td>MXToolbox / Spamhaus / SURBL hit</td><td><code>C</code></td></tr>
+        <tr><td>Warmup blocked / flagged</td><td>Platform surfaces "warmup blocked"</td><td><code>D</code></td></tr>
+        <tr><td>Gmail Promotions tab</td><td>Fresh @gmail lands in Promotions (not Primary/Spam)</td><td><code>E</code></td></tr>
+        <tr><td>Outlook shadow-ban suspect</td><td>0 bounce + 0 reply on &ge;200 MS sends</td><td><code>F</code></td></tr>
+        <tr><td>550 5.7.708 in bounce text</td><td>Microsoft "dirty IP pool" code</td><td><code>G</code></td></tr>
+      </tbody>
+    </table>
+    <div class="panel" style="margin-top:16px">
+      <h3>Reply-drop pattern classifier - before invoking A</h3>
+      <p style="margin:0"><strong>Overnight 90% collapse</strong> (single sharp day) = copy-fingerprint burn → run <strong>A.5</strong> (new copy before new infra) first. &nbsp;<strong>Gradual decline over weeks</strong> = domain burn → run <strong>A.4</strong> (placement test + DNS + bounce) first.</p>
+    </div>
+
+    <h2>Phase 2 - fix runbooks</h2>
+    <div class="grid">
+      <div class="card"><div class="k">Runbook A</div><div class="t">Reply rate dropped</div><div class="d">Quantify drop → fleet vs campaign → DNS / placement / warmup / bounce order → diagnose copy first. New copy ships before new infra.</div><div class="tell">A.1 quantify · A.2 scope · A.3 fleet order · A.4 placement fix · A.5 new copy</div></div>
+      <div class="card"><div class="k">Runbook B</div><div class="t">Bounce spike &gt;3%</div><div class="d">Hard vs soft. Combined reply×bounce gate: &ge;1% reply + red bounce = spintax-first; &lt;1% reply + red bounce = auto-swap the domain (structurally burned).</div><div class="tell">B.1 tiers · B.1.5 combined gate · B.2 list · B.3 reputation · B.4 MX mismatch</div></div>
+      <div class="card"><div class="k">Runbook C</div><div class="t">Domain blacklisted</div><div class="d">Confirm → replace-vs-repair by domain age → zombie protocol (one mailbox burns the whole domain). Cancel sub FIRST, delete from sequencer SECOND.</div><div class="tell">C.1 confirm · C.2 replace/repair · C.3 zombie · C.4 IP pool</div></div>
+      <div class="card"><div class="k">Runbook D</div><div class="t">Warmup blocked / flagged</div><div class="d">Identify → triage by inbox age (&lt;30d retire, &gt;90d repair at 15/day) → domain-level zombie check → cause check (shared copy fingerprint).</div><div class="tell">D.1 identify · D.2 age triage · D.3 domain · D.4 cause</div></div>
+      <div class="card"><div class="k">Runbook E</div><div class="t">Gmail Promotions tab</div><div class="d">Test on a fresh Gmail → fix formatting violations (strip Email-1 links, kill images/HTML/tracking pixel, text-only sig) → A/B current vs stripped.</div><div class="tell">E.1 test · E.2 triggers+fixes · E.3 A/B</div></div>
+      <div class="card"><div class="k">Runbook F</div><div class="t">Microsoft shadow-ban</div><div class="d">&ge;200 MS sends, 0 bounce + 0 reply = silent block. Confirm via placement test + DNS + postmaster + MX-routing before acting. Watch for false-positives.</div><div class="tell">F.1 identify · F.2 confirm · F.3 fix · F.4 caveat</div></div>
+      <div class="card"><div class="k">Runbook G</div><div class="t">550 5.7.708 dirty IP</div><div class="d">Shared-IP-pool reputation event - NOT per-domain/per-mailbox. Pause cohort, escalate to infra provider (their IP, their MS ticket), resume at -75%, log it.</div><div class="tell">G.1 identify · G.2 distinction · G.3 fix · G.4 log</div></div>
+    </div>
+
+    <h2>SOPs &amp; total-failure protocol</h2>
+    <div class="grid">
+      <div class="card"><div class="k">SOP-1</div><div class="t">Hot-swap recovery</div><div class="d">Keep sending during a fix: strip campaign to Gmail-only, pull aged Outlook domains from the 4–8wk pool, provision fresh M365, relaunch after 30d warmup. Prereq: the aging pool exists.</div></div>
+      <div class="card"><div class="k">SOP-2</div><div class="t">Preemptive domain kill</div><div class="d">&ge;20% of a domain's inboxes &lt;98% rep → placement-test confirm → flag-and-confirm a human → cancel subs first, delete second → replace → audit upstream cause.</div></div>
+      <div class="card"><div class="k">SOP-3</div><div class="t">Microsoft 30-day warmup</div><div class="d">New MS inboxes: days 1–30 pure warmup, zero cold. Day 30 → 2–3 cold/day. Day 38+ → ~5 cold/day at ~25 inboxes/domain steady state.</div></div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3>72-hour total-failure checklist - multiple runbooks fire at once / ~0 reply rate</h3>
+      <ol class="steps">
+        <li>Pause all campaigns for the affected account.</li>
+        <li>Re-run the Phase 1 audit suite end-to-end.</li>
+        <li>Spam test on 2 sender subsets (active cohort vs warming).</li>
+        <li>DNS auth verify all sending domains.</li>
+        <li>Provider IP-pool health - contact the provider, check assigned IPs.</li>
+        <li>Reduce volume 75% - restart at 25% of pre-incident.</li>
+        <li>Use known-good copy (last confirmed &gt;2% reply rate). No new copy during recovery.</li>
+        <li>Daily watch 7 days - alert if any threshold trips again.</li>
+      </ol>
+    </div>
+
+    <h2>Operating rules</h2>
+    <div class="grid">
+      <div class="card"><div class="t">Infra before copy</div><div class="d">Always check infrastructure health BEFORE suggesting campaign changes. If bounce &gt;2%, investigate infra first - don't blame copy.</div></div>
+      <div class="card"><div class="t">Copy only when infra's clean</div><div class="d">If reply rate drops but bounce is fine, then investigate copy/targeting.</div></div>
+      <div class="card"><div class="t">Outlook decay cycle</div><div class="d">For Outlook domains, check the 4–5 week decay pattern before other causes.</div></div>
+      <div class="card"><div class="t">Never pause healthy warmup</div><div class="d">Warmup runs alongside campaigns - never pause it on healthy inboxes.</div></div>
+      <div class="card"><div class="t">Flag-and-confirm kills</div><div class="d">Domain-wide kills are never auto-executed. Blast radius too high - confirm first.</div></div>
+      <div class="card"><div class="t">Cancellation order</div><div class="d">Cancel the provider subscription FIRST, delete from the sequencer SECOND. Reverse = zombie billing.</div></div>
+    </div>
+
+    <h2>When to escalate / give up</h2>
+    <table>
+      <tbody>
+        <tr><td>In spam &gt;2 weeks despite fixes</td><td class="r">Infra-level - consider migrating sending platforms</td></tr>
+        <tr><td>Multiple domains permanently blacklisted</td><td class="r">IP-pool issue - switch providers</td></tr>
+        <tr><td>Domain reputation never recovers after 4 weeks</td><td class="r">Retire, replace</td></tr>
+      </tbody>
+    </table>
+
+    <div class="foot">
+      A runnable Claude Code skill · <code>check-deliverability</code> · MIT-licensed.<br/>
+      Built in the open by Maxionlabs - we run a B2B outbound agency as a Claude Code operator system. Copy the <code>check-deliverability/</code> folder into your <code>.claude/skills/</code> and say "check deliverability."
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({startOnLoad:true, theme: dark?'dark':'neutral',
+      themeVariables:{ primaryColor:'#fbe7d8', primaryBorderColor:'#e8702a', lineColor:'#b9b0a2', fontFamily:'ui-sans-serif,system-ui'}});
+  </script>
+</body>
+</html>
